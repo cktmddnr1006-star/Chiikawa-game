@@ -156,7 +156,7 @@ button { cursor: pointer; }
 @keyframes titleZoom { from { transform: scale(1); } to { transform: scale(1.06); } }
 .title-art-fade {
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(253, 246, 236, 0) 45%, rgba(253, 246, 236, .55) 72%, var(--cream) 100%);
+  background: linear-gradient(180deg, rgba(253, 246, 236, 0) 62%, rgba(253, 246, 236, .55) 86%, var(--cream) 100%);
 }
 .title-body {
   position: absolute;
