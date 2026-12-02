@@ -260,6 +260,7 @@
     /* 장비 */
     spade: '<path d="M12 3v9" stroke="INK" stroke-width="1.8"/><path d="M8 5h8v3H8z" fill="#c9d3db" stroke="INK" stroke-width="1.5"/><path d="M8 12h8l-1 6q-3 3-6 0z" fill="#a8bfcf" stroke="INK" stroke-width="1.7"/>',
     fan: '<path d="M12 21 3 6q9-4 18 0z" fill="#f6c9bd" stroke="INK" stroke-width="1.7"/><path d="M12 21 3 6M12 21l9-15M12 21V5" stroke="INK" stroke-width="1.2" opacity=".5"/>',
+    sasumata: '<path d="M12 21V7" stroke="INK" stroke-width="2.2" stroke-linecap="round"/><path d="M6 7h12" stroke="INK" stroke-width="2" stroke-linecap="round"/><path d="M6 7V3M18 7V3" stroke="INK" stroke-width="2" stroke-linecap="round"/><path d="M9 3h6" stroke="INK" stroke-width="1.8" stroke-linecap="round"/><path d="M8 15h8" stroke="#c98a5b" stroke-width="2.4" stroke-linecap="round"/>',
     hammer: '<rect x="4" y="4" width="10" height="6" rx="2" fill="#b7c0c7" stroke="INK" stroke-width="1.7"/><path d="M9 10v10" stroke="#c98a5b" stroke-width="2.6" stroke-linecap="round"/>',
     charm: '<rect x="7" y="4" width="10" height="16" rx="2" fill="#fdf3e2" stroke="INK" stroke-width="1.7"/><path d="M10 8h4M10 11h4M10 14h4" stroke="#e29074" stroke-width="1.4"/><path d="M7 6l-2-1M17 6l2-1" stroke="INK" stroke-width="1.3"/>',
     flame: '<path d="M12 3c1 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 3 2 3-3z" fill="#f6a06a" stroke="INK" stroke-width="1.7"/><path d="M12 12c-1 2-2 2-2 4a2 2 0 0 0 4 0c0-2-1-2-2-4z" fill="#ffe08a"/>',

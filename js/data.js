@@ -155,6 +155,7 @@
     { id: 'w_spade', name: '작은 삽', kind: 'weapon', price: 120, icon: 'spade', atk: 6, hp: 0, def: 0, desc: '노동 갑옷 씨의 애장품' },
     { id: 'w_fan', name: '큰 부채', kind: 'weapon', price: 180, icon: 'fan', atk: 8, hp: 0, def: 2, desc: '부채질로 바람을 일으켜요' },
     { id: 'w_hammer', name: '목공 망치', kind: 'weapon', price: 220, icon: 'hammer', atk: 10, hp: 0, def: 0, desc: '묵직한 한 방' },
+    { id: 'w_sasumata', name: '사스마타', kind: 'weapon', price: 260, icon: 'sasumata', atk: 12, hp: 0, def: 2, desc: '갑옷 씨들의 든든한 장비' },
     { id: 'c_luck', name: '행운 부적', kind: 'charm', price: 150, icon: 'charm', atk: 0, hp: 30, def: 0, desc: '체력이 올라가요' },
     { id: 'c_flame', name: '불꽃 부적', kind: 'charm', price: 200, icon: 'flame', atk: 5, hp: 0, def: 0, desc: '공격력이 올라가요' },
     { id: 'c_moon', name: '달빛 부적', kind: 'charm', price: 240, icon: 'mooncharm', atk: 0, hp: 20, def: 5, desc: '수비가 단단해져요' },

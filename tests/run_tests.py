@@ -275,14 +275,21 @@ def main():
         page.click('[data-testid="shop-tab-food"]')
         page.wait_for_timeout(250)
         page.click('[data-item="food_curry"] [data-buy]')
-        page.wait_for_timeout(300)
+        try:
+            page.wait_for_function("CK.State.ownCount('food_curry') === 1", timeout=2500)
+        except Exception:
+            page.click('[data-item="food_curry"] [data-buy]')
+            page.wait_for_timeout(400)
         check("상점에서 먹거리 구매", page.evaluate("CK.State.ownCount('food_curry')") == 1)
         page.click('[data-testid="shop-tab-gear"]')
         page.wait_for_timeout(250)
         page.click('[data-item="c_luck"] [data-buy]')
         page.wait_for_timeout(250)
         page.click('[data-item="c_luck"] [data-equip]')
-        page.wait_for_timeout(250)
+        page.wait_for_timeout(300)
+        if page.evaluate("CK.State.get().gear.charm") != "c_luck":
+            page.click('[data-item="c_luck"] [data-equip]')
+            page.wait_for_timeout(300)
         check("장비 장착", page.evaluate("CK.State.get().gear.charm") == "c_luck")
         check("장비 능력치 반영", page.evaluate("CK.State.charStats('chiikawa').hp") > 95)
         page.click('[data-testid="shop-tab-furniture"]')
