@@ -1,0 +1,17 @@
+{
+  "name": "치이카와 라이프 · 라멘 랑과 포근한 나날",
+  "short_name": "치이카와 라이프",
+  "description": "라멘 랑 타이쿤과 방 꾸미기, 알바, 가벼운 토벌이 어우러진 포근한 라이프 게임",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf6ec",
+  "theme_color": "#fdf6ec",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
