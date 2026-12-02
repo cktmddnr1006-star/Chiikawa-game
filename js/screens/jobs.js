@@ -92,7 +92,7 @@
     job = { type: 'weed', timeLeft: 30, score: 0, combo: 0, cells: [], over: false };
     for (var i = 0; i < 12; i++) {
       var r = Math.random();
-      job.cells.push(r < 0.62 ? 'weed' : r < 0.82 ? 'flower' : 'empty');
+      job.cells.push(r < 0.76 ? 'weed' : r < 0.91 ? 'flower' : 'empty');
     }
     root.innerHTML =
       '<div class="job-play">' +
@@ -159,10 +159,10 @@
       job.cells.forEach(function (c, k) { if (c === 'empty') empty.push(k); });
       if (empty.length) {
         var k = empty[Math.floor(Math.random() * empty.length)];
-        job.cells[k] = Math.random() < 0.85 ? 'weed' : 'flower';
+        job.cells[k] = Math.random() < 0.9 ? 'weed' : 'flower';
         paintWeed();
       }
-    }, 650 + Math.random() * 600);
+    }, 480 + Math.random() * 520);
   }
 
   /* ------------------------------ 스티커 ------------------------------ */

@@ -1271,7 +1271,10 @@ button { cursor: pointer; }
   border-radius: 22px;
   overflow: hidden;
   border: 3px solid #c8b49c;
-  background: #cfe1b6;
+  background:
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, .35), transparent 52%),
+    repeating-linear-gradient(112deg, rgba(108, 148, 78, .09) 0 5px, transparent 5px 17px),
+    #cfe1b6;
   box-shadow: inset 0 0 40px rgba(80, 110, 60, .18), var(--shadow);
 }
 .weed-grid {
@@ -1293,7 +1296,7 @@ button { cursor: pointer; }
   transition: transform .1s;
 }
 .weed-cell:active { transform: scale(.94); }
-.weed-cell .wc-art { width: 70%; max-width: 82px; }
+.weed-cell .wc-art { width: 78%; max-width: 104px; }
 .weed-cell .wc-art svg { width: 100%; height: auto; display: block; }
 .weed-cell.pulled { pointer-events: none; }
 .weed-cell.flower .wc-art { pointer-events: none; }

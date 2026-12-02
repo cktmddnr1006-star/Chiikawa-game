@@ -224,10 +224,13 @@ def main():
             if "flower" not in cls and "pulled" not in cls:
                 page.click(f'[data-testid="weed-cell-{i}"]')
                 weed_clicked += 1
-                page.wait_for_timeout(40)
+                page.wait_for_timeout(70)
+                if weed_clicked == 3:
+                    page.screenshot(path=os.path.join(SHOT_DIR, "05_job_weed.png"))
         score = page.evaluate("CK.Jobs.state().score")
         check("잡초 뽑기 점수", weed_clicked >= 5 and score > 0, f"score={score}")
-        page.screenshot(path=os.path.join(SHOT_DIR, "05_job_weed.png"))
+        if weed_clicked < 3:
+            page.screenshot(path=os.path.join(SHOT_DIR, "05_job_weed.png"))
         page.evaluate("CK.Jobs.finish()")
         page.wait_for_timeout(400)
         check("제초 결과 화면", "알바 끝" in page.inner_text(".screen-jobs"))
