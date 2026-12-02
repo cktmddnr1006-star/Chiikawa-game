@@ -14,6 +14,7 @@ import os
 import re
 import socketserver
 import sys
+import tempfile
 import threading
 import time
 
@@ -327,8 +328,9 @@ def main():
             page.click('[data-testid="settings-export"]')
         download = dl.value
         check("세이브 파일 내보내기", download.suggested_filename.endswith(".json"), download.suggested_filename)
-        download.save_as(os.path.join(SHOT_DIR, "_test_save.json"))
-        check("세이브 파일 크기", os.path.getsize(os.path.join(SHOT_DIR, "_test_save.json")) > 100)
+        save_path = os.path.join(tempfile.gettempdir(), "chiikawa_test_save.json")
+        download.save_as(save_path)
+        check("세이브 파일 크기", os.path.getsize(save_path) > 100)
         page.screenshot(path=os.path.join(SHOT_DIR, "09_settings.png"))
 
         # ---------------------------------------------------------------- 반응형
