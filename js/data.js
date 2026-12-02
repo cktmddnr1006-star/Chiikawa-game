@@ -5,7 +5,7 @@
 (function (CK) {
   'use strict';
 
-  CK.VERSION = '1.0.0';
+  CK.VERSION = '1.0.1';
   CK.SAVE_KEY = 'chiikawa_life_save_v1';
 
   /* ---------------- 캐릭터 ---------------- */

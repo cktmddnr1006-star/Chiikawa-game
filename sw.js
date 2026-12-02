@@ -3,7 +3,7 @@
    앱 셸은 설치 시 선캐시, 이미지는 캐시 우선 + 백그라운드 갱신
    상단 '최신 패치' 버튼이 캐시를 비우고 이 파일을 no-store로 다시 받아옵니다.
    ========================================================================== */
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.0.1';
 const SHELL = 'ck-life-' + VERSION;
 
 const SHELL_FILES = [
@@ -24,6 +24,24 @@ const SHELL_FILES = [
   './js/screens/book.js',
   './js/screens/settings.js',
   './js/app.js',
+  './assets/chars/chiikawa.webp',
+  './assets/chars/hachiware.webp',
+  './assets/chars/usagi.webp',
+  './assets/chars/momonga.webp',
+  './assets/chars/kurimanju.webp',
+  './assets/chars/rako.webp',
+  './assets/chars/sisa.webp',
+  './assets/chars/armor_ramen.webp',
+  './assets/chars/armor_pochette.webp',
+  './assets/chars/armor_labor.webp',
+  './assets/chars/furuhonya.webp',
+  './assets/chars/e_weed.webp',
+  './assets/chars/e_bee.webp',
+  './assets/chars/e_mole.webp',
+  './assets/chars/e_shroom.webp',
+  './assets/chars/e_tree.webp',
+  './assets/chars/e_squirrel.webp',
+  './assets/chars/e_golem.webp',
   './assets/title-banner.webp',
   './assets/bg-room-day.webp',
   './assets/bg-room-sunset.webp',

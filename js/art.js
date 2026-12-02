@@ -99,59 +99,35 @@
 
   CK.Art = {};
 
+  /* 캐릭터는 assets/chars/{id}.webp 그림(480x580, 투명)으로 그린다.
+     기존 SVG 상자(120x145)에 그대로 담아 CSS 크기·애니메이션·필터가 유지된다. */
+  CK.Art.charImg = function (id) {
+    var c = CK.charById(id) || CK.CHARS[0];
+    return 'assets/chars/' + c.id + '.webp';
+  };
+
   CK.Art.char = function (id, o) {
     o = o || {};
     var c = CK.charById(id) || CK.CHARS[0];
-    var fill = o.grey ? '#d8d8d8' : c.color;
-    var body = earsFor(c.ear, fill, INK);
-    var extras = '';
-    if (c.mane) {
-      extras += '<circle cx="60" cy="68" r="46" fill="#f7b980" stroke="' + INK + '" stroke-width="2.4" stroke-dasharray="3 7" stroke-linecap="round"/>';
-    }
-    body += '<ellipse cx="60" cy="132" rx="34" ry="5.5" fill="#8b6a52" opacity=".16"/>';
-    // body
-    body += '<ellipse cx="60" cy="112" rx="26" ry="22" fill="' + fill + '" stroke="' + INK + '" stroke-width="2.6"/>';
-    // feet
-    body += '<ellipse cx="45" cy="131" rx="10" ry="6" fill="' + fill + '" stroke="' + INK + '" stroke-width="2.4"/>' +
-            '<ellipse cx="75" cy="131" rx="10" ry="6" fill="' + fill + '" stroke="' + INK + '" stroke-width="2.4"/>';
-    // head
-    body += '<ellipse cx="60" cy="66" rx="37" ry="35" fill="' + fill + '" stroke="' + INK + '" stroke-width="2.6"/>';
-    // arms
-    body += '<ellipse cx="30" cy="107" rx="8" ry="11" fill="' + fill + '" stroke="' + INK + '" stroke-width="2.4" transform="rotate(18 30 107)"/>' +
-            '<ellipse cx="90" cy="107" rx="8" ry="11" fill="' + fill + '" stroke="' + INK + '" stroke-width="2.4" transform="rotate(-18 90 107)"/>';
-    // ears above head after body? ears should be behind head: reorder
-    var earPart = earsFor(c.ear, fill, INK);
-    var headPart = '<ellipse cx="60" cy="66" rx="37" ry="35" fill="' + fill + '" stroke="' + INK + '" stroke-width="2.6"/>';
-    var face = '';
-    if (c.blush) face += '<ellipse cx="37" cy="80" rx="7" ry="4.4" fill="#f8ad9f" opacity=".75"/><ellipse cx="83" cy="80" rx="7" ry="4.4" fill="#f8ad9f" opacity=".75"/>';
-    face += eyesFor(c.eye) + mouthFor(c.mouth);
-    if (c.glasses) {
-      face += '<circle cx="47" cy="67" r="10" fill="none" stroke="' + INK + '" stroke-width="2.2"/>' +
-              '<circle cx="73" cy="67" r="10" fill="none" stroke="' + INK + '" stroke-width="2.2"/>' +
-              '<path d="M57 67 h6" stroke="' + INK + '" stroke-width="2.2"/>';
-    }
-    if (c.hat === 'leaf') {
-      face += '<path d="M60 30 q8 -14 18 -10 q-2 12 -18 10z" fill="#a8cf97" stroke="' + INK + '" stroke-width="2"/>';
-    }
-    var inner = extras + earPart + '<ellipse cx="60" cy="132" rx="34" ry="5.5" fill="#8b6a52" opacity=".16"/>' +
-      '<ellipse cx="60" cy="112" rx="26" ry="22" fill="' + fill + '" stroke="' + INK + '" stroke-width="2.6"/>' +
-      '<ellipse cx="45" cy="131" rx="10" ry="6" fill="' + fill + '" stroke="' + INK + '" stroke-width="2.4"/>' +
-      '<ellipse cx="75" cy="131" rx="10" ry="6" fill="' + fill + '" stroke="' + INK + '" stroke-width="2.4"/>' +
-      headPart + face;
-    if (c.helmet) {
-      inner += helmetFor(c.helmet);
-    }
+    var inner = '';
+    // 발밑 그림자
+    inner += '<ellipse cx="60" cy="141" rx="27" ry="4.2" fill="#8b6a52" opacity=".15"/>';
+    // 캐릭터 그림
+    inner += '<image class="char-img" href="' + CK.Art.charImg(c.id) + '" x="0" y="0" width="120" height="145" ' +
+             'preserveAspectRatio="xMidYMax meet" aria-hidden="true"></image>';
     if (o.pouch) {
-      inner += '<path d="M78 96 q16 2 16 14 l-2 14 q-14 5 -26 -1 l-1 -12 q0 -12 13 -15z" fill="#f4c3b4" stroke="' + INK + '" stroke-width="2.2"/>' +
-               '<path d="M78 96 q9 -10 16 0" fill="none" stroke="' + INK + '" stroke-width="2"/>' +
-               '<path d="M75 110 q7 4 14 0" fill="none" stroke="' + INK + '" stroke-width="1.6"/>';
+      inner += '<path d="M80 98 q15 2 15 13 l-2 13 q-13 5 -24 -1 l-1 -11 q0 -11 12 -14z" fill="#f4c3b4" stroke="' + INK + '" stroke-width="2.2"/>' +
+               '<path d="M80 98 q8 -9 15 0" fill="none" stroke="' + INK + '" stroke-width="2"/>' +
+               '<path d="M77 111 q7 4 13 0" fill="none" stroke="' + INK + '" stroke-width="1.6"/>';
     }
     if (o.pajama) {
       var pj = o.pajama;
-      inner += '<path d="M37 96 q23 9 46 0 l3 30 q-26 8 -52 0z" fill="' + pj + '" stroke="' + INK + '" stroke-width="2.2" opacity=".95"/>' +
-               '<path d="M60 100 v24" stroke="' + INK + '" stroke-width="1.6" stroke-dasharray="3 4"/>' +
-               '<path d="M50 33 q10 -22 20 0 z" fill="' + pj + '" stroke="' + INK + '" stroke-width="2.2"/>' +
-               '<circle cx="71" cy="26" r="5" fill="#fff6e8" stroke="' + INK + '" stroke-width="2"/>';
+      // 잠옷: 발목까지 덮는 파자마 자루 + 별무늬
+      inner += '<path d="M41 90 q19 7 38 0 l5 45 q-24 6 -48 0z" fill="' + pj + '" stroke="' + INK + '" stroke-width="2.2" opacity=".96"/>' +
+               '<path d="M47 94 q13 6 26 0" fill="none" stroke="' + INK + '" stroke-width="1.6" opacity=".55"/>' +
+               '<circle cx="52" cy="110" r="2" fill="#fffdf5" opacity=".9"/>' +
+               '<circle cx="66" cy="120" r="2" fill="#fffdf5" opacity=".9"/>' +
+               '<circle cx="58" cy="128" r="1.6" fill="#fffdf5" opacity=".9"/>';
     }
     var cls = 'char-svg ' + (o.cls || '');
     var style = o.size ? ' style="width:' + o.size + 'px;height:auto"' : '';
@@ -160,72 +136,10 @@
 
   /* ------------------------------ 괴이 ------------------------------ */
   CK.Art.enemy = function (id) {
-    var e = {
-      e_weed: '<ellipse cx="70" cy="104" rx="42" ry="9" fill="#7c9a63" opacity=".25"/>' +
-        '<path d="M22 96 q-6 -34 14 -44 q-2 -16 14 -18 q4 -14 20 -8 q14 -12 24 2 q18 -2 20 16 q16 8 10 26 q10 18 -6 26 q-4 14 -24 12 q-10 10 -26 4 q-16 8 -28 -2 q-20 2 -18 -14z" fill="#8fbb7c" stroke="' + INK + '" stroke-width="2.8"/>' +
-        '<path d="M44 46 q8 -14 16 -4 M84 44 q-6 -14 -16 -4" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>' +
-        '<circle cx="56" cy="70" r="4" fill="' + INK + '"/><circle cx="84" cy="70" r="4" fill="' + INK + '"/>' +
-        '<path d="M62 84 q8 8 16 0" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
-        '<path d="M30 100 q-10 10 -4 16 M106 100 q10 10 4 16" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linecap="round"/>',
-      e_bee: '<ellipse cx="70" cy="104" rx="36" ry="8" fill="#c9a44e" opacity=".22"/>' +
-        '<ellipse cx="40" cy="48" rx="22" ry="13" fill="#eaf4fb" stroke="' + INK + '" stroke-width="2.4" transform="rotate(-24 40 48)"/>' +
-        '<ellipse cx="100" cy="48" rx="22" ry="13" fill="#eaf4fb" stroke="' + INK + '" stroke-width="2.4" transform="rotate(24 100 48)"/>' +
-        '<ellipse cx="70" cy="72" rx="38" ry="32" fill="#f7d768" stroke="' + INK + '" stroke-width="2.8"/>' +
-        '<path d="M38 64 q32 10 64 0 M36 82 q34 10 68 0" fill="none" stroke="' + INK + '" stroke-width="5" opacity=".55"/>' +
-        '<circle cx="56" cy="64" r="4" fill="' + INK + '"/><circle cx="84" cy="64" r="4" fill="' + INK + '"/>' +
-        '<path d="M62 82 q8 6 16 0" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linecap="round"/>' +
-        '<path d="M58 40 q-6 -14 2 -18 M82 40 q6 -14 -2 -18" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/><circle cx="58" cy="21" r="3" fill="' + INK + '"/><circle cx="82" cy="21" r="3" fill="' + INK + '"/>',
-      e_mole: '<ellipse cx="70" cy="106" rx="44" ry="8" fill="#7a5b46" opacity=".2"/>' +
-        '<ellipse cx="70" cy="78" rx="44" ry="34" fill="#b78c6b" stroke="' + INK + '" stroke-width="2.8"/>' +
-        '<ellipse cx="70" cy="88" rx="18" ry="14" fill="#e7c6ab" stroke="' + INK + '" stroke-width="2.2"/>' +
-        '<circle cx="70" cy="82" r="4.5" fill="' + INK + '"/>' +
-        '<circle cx="54" cy="62" r="4" fill="' + INK + '"/><circle cx="86" cy="62" r="4" fill="' + INK + '"/>' +
-        '<path d="M28 96 q-10 8 -2 14 q10 4 10 -6z M112 96 q10 8 2 14 q-10 4 -10 -6z" fill="#e7c6ab" stroke="' + INK + '" stroke-width="2.2"/>' +
-        '<path d="M30 46 l10 -10 M110 46 l-10 -10" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>',
-      e_shroom: '<ellipse cx="70" cy="108" rx="40" ry="8" fill="#a34b4b" opacity=".18"/>' +
-        '<path d="M46 102 q-6 -34 24 -34 q30 0 24 34 q-24 8 -48 0z" fill="#f4e6cd" stroke="' + INK + '" stroke-width="2.8"/>' +
-        '<path d="M20 70 q6 -46 50 -46 q44 0 50 46 q-50 16 -100 0z" fill="#e58b7d" stroke="' + INK + '" stroke-width="2.8"/>' +
-        '<circle cx="46" cy="44" r="7" fill="#fdf1dd"/><circle cx="86" cy="52" r="5.5" fill="#fdf1dd"/><circle cx="66" cy="32" r="4.5" fill="#fdf1dd"/>' +
-        '<circle cx="58" cy="82" r="3.6" fill="' + INK + '"/><circle cx="82" cy="82" r="3.6" fill="' + INK + '"/>' +
-        '<path d="M64 92 q6 5 12 0" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>',
-      e_tree: '<ellipse cx="70" cy="108" rx="40" ry="8" fill="#5f7a4f" opacity=".2"/>' +
-        '<path d="M58 108 q-4 -30 2 -46 h20 q6 16 2 46z" fill="#a97a52" stroke="' + INK + '" stroke-width="2.8"/>' +
-        '<circle cx="70" cy="44" r="36" fill="#9cc487" stroke="' + INK + '" stroke-width="2.8"/>' +
-        '<circle cx="44" cy="58" r="20" fill="#9cc487" stroke="' + INK + '" stroke-width="2.6"/>' +
-        '<circle cx="96" cy="58" r="20" fill="#9cc487" stroke="' + INK + '" stroke-width="2.6"/>' +
-        '<circle cx="60" cy="46" r="4" fill="' + INK + '"/><circle cx="82" cy="46" r="4" fill="' + INK + '"/>' +
-        '<path d="M64 58 q6 6 12 0" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>' +
-        '<path d="M70 74 v18 M58 84 h24" stroke="' + INK + '" stroke-width="2.2" opacity=".5"/>',
-      e_squirrel: '<ellipse cx="70" cy="108" rx="38" ry="8" fill="#8a5f3d" opacity=".2"/>' +
-        '<path d="M96 92 q34 -10 22 -44 q-10 -24 -30 -12 q16 24 -6 38z" fill="#d9a469" stroke="' + INK + '" stroke-width="2.8"/>' +
-        '<ellipse cx="64" cy="82" rx="34" ry="30" fill="#c68f5b" stroke="' + INK + '" stroke-width="2.8"/>' +
-        '<ellipse cx="54" cy="98" rx="14" ry="12" fill="#f2dcbc" stroke="' + INK + '" stroke-width="2"/>' +
-        '<path d="M38 52 q-4 -18 8 -22 q8 10 2 20z M74 50 q4 -18 -8 -22 q-8 10 -2 20z" fill="#c68f5b" stroke="' + INK + '" stroke-width="2.4"/>' +
-        '<circle cx="52" cy="72" r="4" fill="' + INK + '"/><circle cx="76" cy="72" r="4" fill="' + INK + '"/>' +
-        '<circle cx="60" cy="92" r="3.6" fill="' + INK + '"/>' +
-        '<path d="M44 100 q-8 4 -12 0 M84 100 q8 4 12 0" stroke="' + INK + '" stroke-width="2" fill="none" stroke-linecap="round"/>',
-      e_bug: '<ellipse cx="70" cy="106" rx="40" ry="8" fill="#4f8f8a" opacity=".2"/>' +
-        '<path d="M52 104 l-4 -40 l18 -20 l20 20 l-6 40z" fill="#9fe0d2" stroke="' + INK + '" stroke-width="2.8"/>' +
-        '<path d="M66 46 l6 -14 l8 14z" fill="#c8f2e8" stroke="' + INK + '" stroke-width="2.2"/>' +
-        '<circle cx="62" cy="74" r="3.6" fill="' + INK + '"/><circle cx="82" cy="74" r="3.6" fill="' + INK + '"/>' +
-        '<path d="M30 70 l16 10 M30 88 l16 4 M110 70 l-16 10 M110 88 l-16 4" stroke="' + INK + '" stroke-width="2.8" stroke-linecap="round"/>' +
-        '<path d="M60 96 q10 8 20 0" fill="none" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round"/>',
-      e_bat: '<ellipse cx="70" cy="106" rx="36" ry="7" fill="#6b5a8a" opacity=".2"/>' +
-        '<path d="M38 64 q-34 -18 -30 10 q2 22 28 18z M102 64 q34 -18 30 10 q-2 22 -28 18z" fill="#b7a3d8" stroke="' + INK + '" stroke-width="2.8"/>' +
-        '<ellipse cx="70" cy="76" rx="28" ry="30" fill="#9b86c4" stroke="' + INK + '" stroke-width="2.8"/>' +
-        '<path d="M50 50 l-4 -16 l14 8z M90 50 l4 -16 l-14 8z" fill="#9b86c4" stroke="' + INK + '" stroke-width="2.4"/>' +
-        '<circle cx="60" cy="72" r="4" fill="' + INK + '"/><circle cx="80" cy="72" r="4" fill="' + INK + '"/>' +
-        '<path d="M62 88 q8 6 16 0" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>' +
-        '<path d="M58 86 l-3 6 M82 86 l3 6" stroke="' + INK + '" stroke-width="2.2" stroke-linecap="round"/>',
-      e_golem: '<ellipse cx="70" cy="110" rx="46" ry="8" fill="#5f6b68" opacity=".22"/>' +
-        '<path d="M32 106 q-8 -22 10 -30 q-4 -18 14 -24 q2 -18 22 -16 q18 0 20 16 q18 4 16 24 q16 12 4 30z" fill="#a9b3ad" stroke="' + INK + '" stroke-width="2.8"/>' +
-        '<path d="M50 52 q18 -8 38 2" fill="none" stroke="' + INK + '" stroke-width="2" opacity=".5"/>' +
-        '<circle cx="56" cy="70" r="4.4" fill="' + INK + '"/><circle cx="84" cy="70" r="4.4" fill="' + INK + '"/>' +
-        '<path d="M60 88 q10 6 20 0" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linecap="round"/>' +
-        '<path d="M34 88 q-10 6 -8 16 M106 88 q10 6 8 16" fill="none" stroke="' + INK + '" stroke-width="2.6" stroke-linecap="round"/>' +
-        '<path d="M42 46 q6 -8 12 -2 M92 44 q6 -6 12 2" fill="none" stroke="#7fae86" stroke-width="3" stroke-linecap="round"/>'
-    };
-    return svgWrap(e[id] || e.e_weed, '0 0 140 120', 'enemy-svg');
+    var file = 'assets/chars/' + (id || 'e_weed') + '.webp';
+    return '<svg class="enemy-svg" viewBox="0 0 140 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<image href="' + file + '" x="0" y="0" width="140" height="120" preserveAspectRatio="xMidYMid meet"></image>' +
+      '</svg>';
   };
 
   /* ------------------------------ 아이콘 ------------------------------ */
