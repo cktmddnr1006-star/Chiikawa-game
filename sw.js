@@ -102,6 +102,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // 그림(에셋): 네트워크 우선 → 새 그림 패치가 첫 화면부터 바로 보인다
+  if (req.destination === 'image' || /\.(webp|png|jpe?g|gif|svg)$/i.test(url.pathname)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(SHELL);
+      try {
+        const res = await fetch(req);
+        if (res && res.ok) cache.put(req, res.clone());
+        return res;
+      } catch (e) {
+        return (await cache.match(req)) || Response.error();
+      }
+    })());
+    return;
+  }
+
   // 나머지: 캐시 우선 + 백그라운드 갱신
   event.respondWith((async () => {
     const cache = await caches.open(SHELL);
